@@ -9,7 +9,7 @@ from pathlib import Path
 def main():
     root = Path(__file__).resolve().parent
     destination = root / "SAGE-reproduction-ready.zip"
-    expected = "9a54d9b00e151770d1e374658010230145638693def1df76601b311d79de8ffd"
+    expected = "c397d26ec2ac02c809865a300c653f498af9074a979ee7420045a9c6094fb810"
     if destination.exists():
         with destination.open("rb") as source:
             digest = hashlib.sha256()
