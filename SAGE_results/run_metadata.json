@@ -1,0 +1,35 @@
+{
+  "train_count": 512,
+  "validation_count": 256,
+  "train_class_counts": [
+    256,
+    256
+  ],
+  "validation_class_counts": [
+    128,
+    128
+  ],
+  "checkpoint_seed": 42,
+  "eligible_feature_count": 2302,
+  "run_count": 271,
+  "feature_width": 4096,
+  "layer": 6,
+  "bootstrap_repeats": 20,
+  "random_repeats": 50,
+  "resample_seeds": [
+    42,
+    43,
+    44
+  ],
+  "python": "3.13.5",
+  "torch": "2.10.0+cpu",
+  "numpy": "2.3.5",
+  "sklearn": "1.8.0",
+  "independent_test_available": false,
+  "split_overlap_checks": "id, commit_id and exact processed_func disjoint",
+  "threshold_calibration": "in-sample training only, fixed 0.5 also reported",
+  "ranking": "positive activation rate and mean greater than negative; rank by positive mean",
+  "notes": "Operationalization of prior qualitative ranking; not exact paper protocol. Resampling seeds are not independently trained SAE seeds.",
+  "original_prediction_max_abs_difference": 2.384185791015625e-07,
+  "archive_sha256": "7ded49f68604bc0e6400a6a7506607747f4cf9904ff8e9dd091b8366ee0d1fa3"
+}
