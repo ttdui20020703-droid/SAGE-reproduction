@@ -2,6 +2,10 @@
 
 使用冻结的 CodeLlama-7B 提取函数表示，在 BigVul 上训练稀疏自编码器（SAE），并检验裁剪到 220 个特征后排序能力和分类性能如何变化。本仓库整理自 `SAGE-reproduction 2.zip`。原代码来自 [BDS-SDU/SAGE](https://github.com/BDS-SDU/SAGE/tree/e04483f049c4ee6d783d96d9dbe1e2a1d53adff9)，保留了[上游说明](README.upstream.md)和 [MIT 许可证](LICENSE)。
 
+## 下载完整复现包
+
+[下载完整分卷包（约 270 MiB）](https://github.com/ttdui20020703-droid/SAGE-reproduction/archive/refs/heads/release-source-v1.zip)。解压后在含 `restore_archive.py` 的目录运行 `python3 restore_archive.py`，即可生成 `SAGE-reproduction-ready.zip`。脚本只使用 Python 标准库，在本地组装 48 个分卷并校验 SHA-256。生成的 ZIP 包含代码、数据、缓存特征、图表及四份 SAE 检查点。
+
 ## 实验范围
 
 Stage 2 使用 512 条训练函数和 256 条验证函数，两个集合内正负样本各占一半。提取脚本将输入限制为 4096 tokens，剪枝实验使用第 6 层最后一个 token 的表示和宽度 4096 的监督 SAE。另附的 64 条 Pilot 使用 512 tokens。
@@ -17,7 +21,7 @@ Stage 2 使用 512 条训练函数和 256 条验证函数，两个集合内正�
 
 ## 重放剪枝对照
 
-完整附件 `SAGE-reproduction-ready.zip` 可以直接供脚本读取，也可以解压后从其根目录运行。两份宽度 4096 的原始检查点分别约 128 MiB，仅随完整附件分发。Git 源码版本包含样本、缓存特征、其余检查点及历史结果。
+完整附件 `SAGE-reproduction-ready.zip` 可以直接供脚本读取，也可以解压后从其根目录运行。两份宽度 4096 的原始检查点分别约 128 MiB，随完整分卷包分发。`main` 分支单独提供样本、六个特征缓存压缩包、两份宽度 256 的检查点及历史结果。
 
 使用 Python 3 和已安装的 NumPy、PyTorch、scikit-learn，从项目根目录执行以下命令。该步骤使用 CPU 和已有特征，无需下载 CodeLlama。选用新的输出目录以保留历史结果。
 
@@ -25,7 +29,7 @@ Stage 2 使用 512 条训练函数和 256 条验证函数，两个集合内正�
 python SAGE_results/run_topk.py . --out reruns/topk-01
 ```
 
-从 Git 克隆启动时，可将完整附件中 `outputs/bigvul_stage2/width4096_seed42/` 的两个 `.pt` 复制到仓库的同名目录，也可直接将命令中的 `.` 换成完整 ZIP 的路径。若需从缓存特征重新训练宽度 4096 的模型，运行 `python scripts/width4096.py`，新训练的权重和预测保存在 `scripts/width4096_seed42/`。归档环境的包版本见 [run_metadata.json](SAGE_results/run_metadata.json)。
+从 Git 克隆启动时，可直接将命令中的 `.` 换成还原得到的完整 ZIP 路径。若在克隆目录中使用缓存特征，先在仓库根目录执行 `for f in feature-cache/*.zip; do unzip -n "$f"; done`（macOS/Linux）。若需从缓存特征重新训练宽度 4096 的模型，运行 `python scripts/width4096.py`，新训练的权重和预测保存在 `scripts/width4096_seed42/`。归档环境的包版本见 [run_metadata.json](SAGE_results/run_metadata.json)。
 
 ## 文件
 
@@ -34,7 +38,8 @@ python SAGE_results/run_topk.py . --out reruns/topk-01
 | `SAE/`、`utils/`、`configs/` | SAGE 模型、工具和配置 |
 | `scripts/` | 表示提取、Pilot、监督与非监督对照、稀疏性及宽度实验 |
 | `data/` | 本次复现使用的 BigVul 子集，含样本 ID、commit、标签和函数 |
-| `outputs/` | 按样本保存的特征、已训练权重、预测和汇总指标 |
+| `feature-cache/` | 训练、验证和 Pilot 特征缓存；解压后恢复 `outputs/` 的目录结构 |
+| `outputs/` | 已训练权重、预测和汇总指标 |
 | `SAGE_results/` | 271 次完整模型和剪枝对照、选中特征及图表 |
 
 原始 BigVul 数据来源见[数据集页面](https://huggingface.co/datasets/bstee615/bigvul)。CodeLlama 权重需自行取得；重新提取 Stage 2 特征使用本地已缓存的模型版本和 Apple MPS，细节见 [extract_stage2.py](scripts/extract_stage2.py)。
