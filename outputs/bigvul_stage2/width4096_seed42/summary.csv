@@ -1,3 +1,0 @@
-mode,width,seed,train_zero,valid_zero,auc,mcc,tp,fp
-unsupervised,4096,42,0,0,0.35791015625,-0.10981827783744327,5,12
-supervised,4096,42,0,0,0.8739013671875,0.6731841819732064,96,11
