@@ -47,7 +47,7 @@ for i, row in enumerate(rows, 1):
         save(path, id=row["id"], target=row["target"], **checked(previous, row))
     if not path.exists():
         if extractor is None:
-            print("正在从本地缓存加载 CodeLlama-7B…", flush=True)
+            print("Loading CodeLlama-7B from the local cache...", flush=True)
             options = dict(revision=revision, local_files_only=True)
             tokenizer = AutoTokenizer.from_pretrained(model_id, **options)
             model = AutoModel.from_pretrained(model_id, torch_dtype=torch.float16,
@@ -68,4 +68,4 @@ save(result, id=ids, target=[row["target"] for row in rows],
 with np.load(result) as f:
     for k in keys:
         print(k, f[k].shape)
-print("64/64 提取成功", result)
+print("Extracted all 64 pilot samples:", result)
