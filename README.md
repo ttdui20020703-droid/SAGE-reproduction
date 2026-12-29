@@ -2,6 +2,8 @@
 
 This repository reproduces a reduced-scale SAGE experiment. A sparse autoencoder (SAE) classifies functions using frozen CodeLlama-7B representations. We evaluate how retaining 220 of the SAE's 4,096 features affects ranking and classification on the same validation functions. The implementation builds on [BDS-SDU/SAGE](https://github.com/BDS-SDU/SAGE/tree/e04483f049c4ee6d783d96d9dbe1e2a1d53adff9). See the [upstream documentation](README.upstream.md) and [MIT license](LICENSE).
 
+[Download the final reproduction report (Word)](reports/SAGE_Reproduction_Report_Final.docx)
+
 ## Download the experiment
 
 [Download the complete bundle (about 270 MiB)](https://github.com/ttdui20020703-droid/SAGE-reproduction/archive/refs/heads/release-source-v1.zip). Extract the download and run `python3 restore_archive.py` in the directory containing that script. On Windows, use `py restore_archive.py`. The script verifies the checksum and writes `SAGE-reproduction-ready.zip`, which contains the code, data, cached features, all four SAE checkpoints, predictions, tables and figures.
